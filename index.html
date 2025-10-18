@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Cleanliness and Love – Limpieza Profesional</title>
+  <meta name="description" content="CLEANLINIESS AND LOVE LLC — Limpieza interior y exterior con amor y excelencia. Bilingüe ES/EN.">
+  <!-- Tailwind via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Simple before/after container */
+    .ba-wrap{position:relative;width:100%;height:16rem}
+    .ba-wrap img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+    .ba-top{overflow:hidden}
+    .ba-slider{position:absolute;left:50%;bottom:.75rem;transform:translateX(-50%);width:85%}
+  </style>
+</head>
+<body class="min-h-screen bg-white text-neutral-800">
+  <header class="sticky top-0 z-50 backdrop-blur bg-white/80 border-b">
+    <div class="max-w-6xl mx-auto px-4">
+      <div class="flex items-center justify-between h-16">
+        <button id="logoSecret" class="flex items-center gap-2 group select-none" title="Logo">
+          <div class="w-9 h-9 rounded-2xl bg-gradient-to-tr from-rose-600 to-rose-400 shadow-inner flex items-center justify-center">
+            <span class="text-white font-extrabold">CL</span>
+          </div>
+          <span class="font-extrabold tracking-tight group-hover:opacity-80 transition">CLEANLINIESS AND LOVE LLC</span>
+        </button>
+        <nav class="hidden sm:flex items-center gap-6 text-sm">
+          <a class="hover:text-rose-600" href="#services" data-i18n="nav.services">Servicios</a>
+          <a class="hover:text-rose-600" href="#process" data-i18n="nav.process">Cómo trabajamos</a>
+          <a class="hover:text-rose-600" href="#offers" data-i18n="nav.offers">Ofertas</a>
+          <a class="hover:text-rose-600" href="#contact" data-i18n="nav.contact">Contacto</a>
+        </nav>
+        <div class="flex items-center gap-2">
+          <div class="flex rounded-xl border overflow-hidden">
+            <button id="btnES" class="px-3 py-2 text-sm bg-rose-600 text-white" aria-pressed="true">ES</button>
+            <button id="btnEN" class="px-3 py-2 text-sm hover:bg-rose-50" aria-pressed="false">EN</button>
+          </div>
+          <a href="#contact" class="hidden sm:inline-block px-3 py-2 rounded-xl bg-rose-600 text-white hover:bg-rose-700 shadow" data-i18n="hero.ctaPrimary">Contáctanos</a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="home" class="relative overflow-hidden">
+      <div class="absolute inset-0 -z-10 bg-gradient-to-b from-rose-50 to-white"></div>
+      <div class="max-w-6xl mx-auto px-4 py-16 md:py-20 grid md:grid-cols-2 gap-10 items-center">
+        <div>
+          <h1 class="text-4xl md:text-5xl font-extrabold tracking-tight leading-tight" data-i18n="hero.title">
+            Limpieza con Amor y Excelencia
+          </h1>
+          <p class="mt-4 text-lg text-neutral-600" data-i18n="hero.subtitle">
+            Interior y exterior: casas, techos, paredes, cercas y más. Puntualidad, confianza y detalles impecables.
+          </p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="#contact" class="px-5 py-3 rounded-2xl bg-rose-600 text-white hover:bg-rose-700 shadow-lg" data-i18n="hero.ctaPrimary">
+              Contáctanos
+            </a>
+            <a href="#services" class="px-5 py-3 rounded-2xl border hover:bg-rose-50" data-i18n="hero.ctaSecondary">
+              Ver servicios
+            </a>
+          </div>
+          <div class="mt-8 flex flex-wrap items-center gap-3 text-sm text-neutral-600">
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border shadow-sm">
+              <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span> 4.9★ Rating
+            </span>
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border shadow-sm" data-i18n="badges.insured">Asegurados</span>
+            <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white border shadow-sm" data-i18n="badges.background">Antecedentes verificados</span>
+          </div>
+        </div>
+        <div class="relative">
+          <img src="https://images.unsplash.com/photo-1604881987922-0a3b3b50bd64?q=80&w=1600&auto=format&fit=crop" alt="Equipo de limpieza" class="w-full rounded-3xl shadow-xl" loading="lazy">
+          <div class="absolute -bottom-6 -left-6 bg-white rounded-2xl shadow p-4 w-64">
+            <p class="text-sm font-semibold">Before / After</p>
+            <p class="text-xs text-neutral-500" data-i18n="services.gallery.caption">Desliza para comparar</p>
+            <div class="mt-3 overflow-hidden rounded-xl">
+              <div class="ba-wrap" data-ba="hero">
+                <img class="ba-bottom" src="https://images.unsplash.com/photo-1616486886892-0b85fee8a3a1?q=80&w=1200&auto=format&fit=crop" alt="before">
+                <div class="ba-top" style="width:50%">
+                  <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?q=80&w=1200&auto=format&fit=crop" alt="after">
+                </div>
+                <input type="range" min="0" max="100" value="50" class="ba-slider">
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BENEFITS -->
+    <section class="py-16">
+      <div class="max-w-6xl mx-auto px-4">
+        <h2 class="text-2xl md:text-3xl font-extrabold" data-i18n="benefits.title">¿Por qué elegirnos?</h2>
+        <div class="mt-8 grid md:grid-cols-3 gap-6">
+          <div class="p-6 rounded-2xl border bg-white shadow-sm hover:shadow-md transition">
+            <h3 class="font-bold text-lg" data-i18n="benefits.items.0.h">Puntualidad y respeto</h3>
+            <p class="mt-2 text-neutral-600" data-i18n="benefits.items.0.p">Llegamos a tiempo y cuidamos tu espacio como si fuera nuestro.</p>
+          </div>
+          <div class="p-6 rounded-2xl border bg-white shadow-sm hover:shadow-md transition">
+            <h3 class="font-bold text-lg" data-i18n="benefits.items.1.h">Calidad verificable</h3>
+            <p class="mt-2 text-neutral-600" data-i18n="benefits.items.1.p">Galerías de antes y después para que veas la diferencia.</p>
+          </div>
+          <div class="p-6 rounded-2xl border bg-white shadow-sm hover:shadow-md transition">
+            <h3 class="font-bold text-lg" data-i18n="benefits.items.2.h">Precios claros</h3>
+            <p class="mt-2 text-neutral-600" data-i18n="benefits.items.2.p">Cotizaciones rápidas, sin sorpresas, y opciones de membresía.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section id="services" class="py-20 bg-neutral-50">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="md:flex md:items-end md:justify-between gap-6">
+          <div>
+            <h2 class="text-2xl md:text-3xl font-extrabold" data-i18n="services.title">Servicios</h2>
+            <p class="mt-2 text-neutral-600 max-w-xl" data-i18n="services.lead">Selecciona el servicio que necesitas. Puedes cambiar las fotos o precios fácilmente.</p>
+          </div>
+          <a href="#contact" class="inline-block mt-4 md:mt-0 px-4 py-2 rounded-xl bg-rose-600 text-white hover:bg-rose-700 shadow" data-i18n="hero.ctaPrimary">Contáctanos</a>
+        </div>
+
+        <div id="serviceCards" class="mt-10 grid md:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+
+        <div class="mt-14">
+          <h3 class="font-bold mb-4" data-i18n="services.gallery.title">Antes y Después</h3>
+          <div id="baGallery" class="grid md:grid-cols-3 gap-6"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROCESS -->
+    <section id="process" class="py-20">
+      <div class="max-w-6xl mx-auto px-4">
+        <h2 class="text-2xl md:text-3xl font-extrabold" data-i18n="process.title">Cómo trabajamos</h2>
+        <div class="mt-8 grid md:grid-cols-4 gap-6">
+          <div class="p-6 rounded-2xl border bg-white shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-rose-600 text-white flex items-center justify-center font-bold">1</div>
+            <h3 class="mt-4 font-bold" data-i18n="process.steps.0.h">Escucha y cotización</h3>
+            <p class="mt-1 text-neutral-600 text-sm" data-i18n="process.steps.0.p">Cuéntanos qué necesitas. Te damos opciones personalizadas.</p>
+          </div>
+          <div class="p-6 rounded-2xl border bg-white shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-rose-600 text-white flex items-center justify-center font-bold">2</div>
+            <h3 class="mt-4 font-bold" data-i18n="process.steps.1.h">Agenda flexible</h3>
+            <p class="mt-1 text-neutral-600 text-sm" data-i18n="process.steps.1.p">Nos adaptamos a tu horario. Recordatorios por mensaje.</p>
+          </div>
+          <div class="p-6 rounded-2xl border bg-white shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-rose-600 text-white flex items-center justify-center font-bold">3</div>
+            <h3 class="mt-4 font-bold" data-i18n="process.steps.2.h">Trabajo detallado</h3>
+            <p class="mt-1 text-neutral-600 text-sm" data-i18n="process.steps.2.p">Equipo propio, productos seguros y checklist por zona.</p>
+          </div>
+          <div class="p-6 rounded-2xl border bg-white shadow-sm">
+            <div class="w-10 h-10 rounded-xl bg-rose-600 text-white flex items-center justify-center font-bold">4</div>
+            <h3 class="mt-4 font-bold" data-i18n="process.steps.3.h">Revisión y garantía</h3>
+            <p class="mt-1 text-neutral-600 text-sm" data-i18n="process.steps.3.p">Repasamos contigo. Si algo falta, volvemos a dejarlo perfecto.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OFFERS -->
+    <section id="offers" class="py-20 bg-neutral-50">
+      <div class="max-w-6xl mx-auto px-4">
+        <h2 class="text-2xl md:text-3xl font-extrabold" data-i18n="offers.title">Ofertas y Membresías</h2>
+        <p class="mt-4 text-xs text-neutral-500" data-i18n="offers.note">Solicita tu cotización personalizada para conocer los mejores precios.</p>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" class="py-20">
+      <div class="max-w-6xl mx-auto px-4">
+        <div class="md:flex md:items-end md:justify-between gap-6">
+          <div>
+            <h2 class="text-2xl md:text-3xl font-extrabold" data-i18n="contact.title">Contacto</h2>
+            <p class="mt-2 text-neutral-600" data-i18n="contact.lead">Pide tu cotización gratis. ¡Respondemos rápido!</p>
+          </div>
+          <div class="mt-4 md:mt-0 text-sm text-neutral-500" id="contactAlt">O escríbenos por WhatsApp o llamada: +1 656 227 3772</div>
+        </div>
+
+        <form class="mt-8 grid md:grid-cols-2 gap-4" onsubmit="event.preventDefault()">
+          <label class="block">
+            <span class="text-sm font-semibold" data-i18n="contact.name">Nombre</span>
+            <input class="mt-1 w-full px-3 py-2 rounded-xl border focus:outline-none focus:ring-2 focus:ring-rose-600" placeholder="">
+          </label>
+          <label class="block">
+            <span class="text-sm font-semibold" data-i18n="contact.phone">Teléfono</span>
+            <input class="mt-1 w-full px-3 py-2 rounded-xl border focus:outline-none focus:ring-2 focus:ring-rose-600" placeholder="">
+          </label>
+          <label class="block md:col-span-2">
+            <span class="text-sm font-semibold" data-i18n="contact.email">Email</span>
+            <input type="email" class="mt-1 w-full px-3 py-2 rounded-xl border focus:outline-none focus:ring-2 focus:ring-rose-600" placeholder="">
+          </label>
+          <label class="block md:col-span-2">
+            <span class="text-sm font-semibold" data-i18n="contact.message">Mensaje</span>
+            <textarea class="mt-1 w-full px-3 py-2 rounded-xl border h-32 resize-y focus:outline-none focus:ring-2 focus:ring-rose-600" placeholder=""></textarea>
+          </label>
+          <div class="md:col-span-2">
+            <button class="px-5 py-3 rounded-2xl bg-rose-600 text-white hover:bg-rose-700 shadow-lg" data-i18n="contact.send">Enviar</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-10 border-t bg-white">
+    <div class="max-w-6xl mx-auto px-4 text-sm text-neutral-600 flex flex-col md:flex-row items-center justify-between gap-3">
+      <div>© <span id="year"></span> CLEANLINIESS AND LOVE LLC. <span data-i18n="footer.rights">Todos los derechos reservados.</span></div>
+      <div class="flex items-center gap-4">
+        <a class="hover:text-rose-600" href="#" data-i18n="footer.privacy">Privacidad</a>
+        <span>•</span>
+        <a class="hover:text-rose-600" href="#" data-i18n="footer.terms">Términos</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="fixed bottom-4 right-4">
+    <a href="#contact" class="px-4 py-2 rounded-2xl bg-rose-600 text-white shadow-lg hover:bg-rose-700">✨ Get Quote</a>
+  </div>
+
+  <!-- ADMIN PANEL (hidden) -->
+  <div id="adminPanel" class="fixed inset-0 z-50 bg-white/95 backdrop-blur overflow-y-auto p-6 hidden">
+    <div class="max-w-4xl mx-auto">
+      <div class="flex items-start justify-between">
+        <h2 class="text-2xl font-bold mb-4">Panel de Administración</h2>
+        <button id="closeAdmin" class="text-sm underline">Cerrar</button>
+      </div>
+      <p class="text-sm text-neutral-600 mb-6">Cambia fotos y precios. Se guardan solo en este navegador.</p>
+      <div id="adminForms" class="grid gap-6"></div>
+      <button id="saveAdmin" class="mt-6 px-6 py-3 bg-rose-600 text-white rounded-2xl hover:bg-rose-700">Guardar Cambios</button>
+    </div>
+  </div>
+
+  <script>
+    // ======= Data & i18n =======
+    const PHONE = "+1 656 227 3772";
+    const PASSWORD = "Reymely2331@";
+
+    const services = [
+      { key: "kitchen", esName: "Limpieza de cocina", enName: "Kitchen cleaning",
+        includesES: ["Superficies", "Electrodomésticos por fuera", "Fregadero y grifería", "Pisos"],
+        includesEN: ["Counters", "Appliances exterior", "Sink & faucet", "Floors"],
+        stock: "https://images.unsplash.com/photo-1603715749723-3f3a8e3d676a?q=80&w=1600&auto=format&fit=crop"
+      },
+      { key: "bathroom", esName: "Baños impecables", enName: "Sparkling bathrooms",
+        includesES: ["Inodoros", "Lavamanos", "Ducha/bañera", "Espejos y azulejos"],
+        includesEN: ["Toilets", "Vanities", "Showers/tubs", "Mirrors & tiles"],
+        stock: "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?q=80&w=1600&auto=format&fit=crop"
+      },
+      { key: "livingroom", esName: "Habitaciones y salas", enName: "Bedrooms & living areas",
+        includesES: ["Polvo y superficies", "Organización básica", "Pisos y alfombras", "Ventanas por dentro"],
+        includesEN: ["Dusting surfaces", "Basic tidying", "Floors & carpets", "Windows inside"],
+        stock: "https://images.unsplash.com/photo-1595433707802-6b2626ef1c86?q=80&w=1600&auto=format&fit=crop"
+      },
+      { key: "exterior", esName: "Exterior: techos y paredes", enName: "Exterior: roofs & walls",
+        includesES: ["Soft wash/pressure", "Moho y suciedad", "Canaletas (opcional)", "Sellado (opcional)"],
+        includesEN: ["Soft wash/pressure", "Mold & grime", "Gutters (opt)", "Sealing (opt)"],
+        stock: "https://images.unsplash.com/photo-1484557985045-edf25e08da73?q=80&w=1600&auto=format&fit=crop"
+      },
+      { key: "driveway", esName: "Driveway / Cercas", enName: "Driveway / Fences",
+        includesES: ["Desmanchado", "Enjuague a presión", "Protección (opcional)", "Área segura"],
+        includesEN: ["Stain removal", "Pressure rinse", "Protection (opt)", "Safe area"],
+        stock: "https://images.unsplash.com/photo-1598884142885-96998637b8a7?q=80&w=1600&auto=format&fit=crop"
+      },
+    ];
+
+    const i18n = {
+      es: {
+        "hero.title": "Limpieza con Amor y Excelencia",
+        "hero.subtitle": "Interior y exterior: casas, techos, paredes, cercas y más. Puntualidad, confianza y detalles impecables.",
+        "hero.ctaPrimary": "Contáctanos",
+        "hero.ctaSecondary": "Ver servicios",
+        "nav.services": "Servicios",
+        "nav.process": "Cómo trabajamos",
+        "nav.offers": "Ofertas",
+        "nav.contact": "Contacto",
+        "benefits.title": "¿Por qué elegirnos?",
+        "benefits.items.0.h": "Puntualidad y respeto",
+        "benefits.items.0.p": "Llegamos a tiempo y cuidamos tu espacio como si fuera nuestro.",
+        "benefits.items.1.h": "Calidad verificable",
+        "benefits.items.1.p": "Galerías de antes y después para que veas la diferencia.",
+        "benefits.items.2.h": "Precios claros",
+        "benefits.items.2.p": "Cotizaciones rápidas, sin sorpresas, y opciones de membresía.",
+        "services.title": "Servicios",
+        "services.lead": "Selecciona el servicio que necesitas. Puedes cambiar las fotos o precios fácilmente.",
+        "services.gallery.title": "Antes y Después",
+        "services.gallery.caption": "Desliza para comparar",
+        "process.title": "Cómo trabajamos",
+        "process.steps.0.h": "Escucha y cotización",
+        "process.steps.0.p": "Cuéntanos qué necesitas. Te damos opciones personalizadas.",
+        "process.steps.1.h": "Agenda flexible",
+        "process.steps.1.p": "Nos adaptamos a tu horario. Recordatorios por mensaje.",
+        "process.steps.2.h": "Trabajo detallado",
+        "process.steps.2.p": "Equipo propio, productos seguros y checklist por zona.",
+        "process.steps.3.h": "Revisión y garantía",
+        "process.steps.3.p": "Repasamos contigo. Si algo falta, volvemos a dejarlo perfecto.",
+        "offers.title": "Ofertas y Membresías",
+        "offers.note": "Solicita tu cotización personalizada para conocer los mejores precios.",
+        "contact.title": "Contacto",
+        "contact.lead": "Pide tu cotización gratis. ¡Respondemos rápido!",
+        "contact.name": "Nombre",
+        "contact.phone": "Teléfono",
+        "contact.email": "Email",
+        "contact.message": "Mensaje",
+        "contact.send": "Enviar",
+        "badges.insured": "Asegurados",
+        "badges.background": "Antecedentes verificados",
+        "footer.rights": "Todos los derechos reservados.",
+        "footer.privacy": "Privacidad",
+        "footer.terms": "Términos"
+      },
+      en: {
+        "hero.title": "Cleaning with Love & Excellence",
+        "hero.subtitle": "Interior & exterior: homes, roofs, walls, fences and more. On time, trustworthy, detail-obsessed.",
+        "hero.ctaPrimary": "Contact us",
+        "hero.ctaSecondary": "See services",
+        "nav.services": "Services",
+        "nav.process": "How we work",
+        "nav.offers": "Offers",
+        "nav.contact": "Contact",
+        "benefits.title": "Why choose us?",
+        "benefits.items.0.h": "On-time & respectful",
+        "benefits.items.0.p": "We show up on time and treat your space like our own.",
+        "benefits.items.1.h": "Proven quality",
+        "benefits.items.1.p": "Before/after galleries so you can see the difference.",
+        "benefits.items.2.h": "Transparent pricing",
+        "benefits.items.2.p": "Fast quotes with no surprises and membership options.",
+        "services.title": "Services",
+        "services.lead": "Select what you need. You can easily change photos or prices anytime.",
+        "services.gallery.title": "Before & After",
+        "services.gallery.caption": "Slide to compare",
+        "process.title": "How we work",
+        "process.steps.0.h": "Listen & quote",
+        "process.steps.0.p": "Tell us what you need. We give personalized options.",
+        "process.steps.1.h": "Flexible scheduling",
+        "process.steps.1.p": "We adapt to your time. Reminders by message.",
+        "process.steps.2.h": "Detail-focused work",
+        "process.steps.2.p": "Our gear, safe products, and room-by-room checklist.",
+        "process.steps.3.h": "Review & guarantee",
+        "process.steps.3.p": "Walk-through together. If anything’s missing, we make it right.",
+        "offers.title": "Offers & Memberships",
+        "offers.note": "Ask for a personalized quote to know the best pricing.",
+        "contact.title": "Contact",
+        "contact.lead": "Request your free quote. We reply fast!",
+        "contact.name": "Name",
+        "contact.phone": "Phone",
+        "contact.email": "Email",
+        "contact.message": "Message",
+        "contact.send": "Send",
+        "badges.insured": "Insured",
+        "badges.background": "Background-checked",
+        "footer.rights": "All rights reserved.",
+        "footer.privacy": "Privacy",
+        "footer.terms": "Terms"
+      }
+    };
+
+    const defaults = {
+      images: {
+        kitchen: {before: "", after: ""},
+        bathroom: {before: "", after: ""},
+        livingroom: {before: "", after: ""},
+        exterior: {before: "", after: ""},
+        driveway: {before: "", after: ""},
+      },
+      prices: {
+        kitchen: "", bathroom: "", livingroom: "", exterior: "", driveway: ""
+      }
+    };
+
+    // ======= Utilities =======
+    const $ = (sel, parent=document) => parent.querySelector(sel);
+    const $$ = (sel, parent=document) => [...parent.querySelectorAll(sel)];
+
+    function setLang(lang) {
+      localStorage.setItem("lang", lang);
+      const dict = i18n[lang];
+      $$("[data-i18n]").forEach(el => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
+      });
+      // Update contact alt with phone
+      $("#contactAlt").textContent = lang === "es"
+        ? `O escríbenos por WhatsApp o llamada: ${PHONE}`
+        : `Or text/call us: ${PHONE}`;
+
+      // Update service cards labels (names + includes)
+      renderServiceCards(lang);
+    }
+
+    function getState() {
+      const images = JSON.parse(localStorage.getItem("serviceImages") || "null") || defaults.images;
+      const prices = JSON.parse(localStorage.getItem("servicePrices") || "null") || defaults.prices;
+      return { images, prices };
+    }
+
+    function saveState(images, prices) {
+      localStorage.setItem("serviceImages", JSON.stringify(images));
+      localStorage.setItem("servicePrices", JSON.stringify(prices));
+    }
+
+    // ======= Render Services & Gallery =======
+    function renderServiceCards(lang) {
+      const { images, prices } = getState();
+      const container = $("#serviceCards");
+      container.innerHTML = "";
+      services.forEach(s => {
+        const name = lang === "es" ? s.esName : s.enName;
+        const includes = lang === "es" ? s.includesES : s.includesEN;
+        const imgSrc = images[s.key].after || s.stock;
+        const price = (prices[s.key] || "").trim();
+
+        const card = document.createElement("div");
+        card.className = "p-6 rounded-2xl border bg-white shadow-sm";
+
+        card.innerHTML = `
+          <div class="aspect-[16/10] overflow-hidden rounded-xl">
+            <img src="${imgSrc}" alt="${name}" class="w-full h-full object-cover" loading="lazy">
+          </div>
+          <h3 class="mt-4 font-bold">${name}</h3>
+          <ul class="mt-2 text-sm text-neutral-600 list-disc list-inside space-y-1">
+            ${includes.map(x => `<li>${x}</li>`).join("")}
+          </ul>
+          <div class="mt-4 flex items-center justify-between">
+            <span class="font-semibold text-rose-600">${price ? price : ""}</span>
+            <a href="#contact" class="text-sm underline hover:text-rose-600">${i18n[lang]["hero.ctaPrimary"]}</a>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+
+      // Gallery (Before/After) using provided or stock pairs
+      const gal = $("#baGallery");
+      gal.innerHTML = "";
+      services.forEach(s => {
+        const before = getState().images[s.key].before || s.stock;
+        const after = getState().images[s.key].after || s.stock;
+        const card = document.createElement("div");
+        card.className = "p-4 rounded-2xl border bg-white shadow-sm";
+        card.innerHTML = `
+          <div class="ba-wrap">
+            <img class="ba-bottom" src="${before}" alt="before">
+            <div class="ba-top" style="width:50%"><img src="${after}" alt="after"></div>
+            <input type="range" min="0" max="100" value="50" class="ba-slider">
+          </div>
+          <p class="mt-2 text-xs text-neutral-500">${i18n[lang]["services.gallery.caption"]}</p>
+        `;
+        gal.appendChild(card);
+      });
+
+      // Hook sliders
+      $$(".ba-wrap").forEach(wrap => {
+        const top = $(".ba-top", wrap);
+        const slider = $(".ba-slider", wrap);
+        slider.addEventListener("input", e => {
+          top.style.width = `${e.target.value}%`;
+        });
+      });
+    }
+
+    // ======= Admin Panel =======
+    let secretClicks = 0;
+    $("#logoSecret").addEventListener("click", () => {
+      secretClicks++;
+      if (secretClicks >= 5) {
+        secretClicks = 0;
+        const p = prompt("🔐 Ingresa la contraseña de administrador:");
+        if (p === PASSWORD) {
+          openAdmin();
+        } else {
+          alert("Contraseña incorrecta");
+        }
+      }
+      setTimeout(() => secretClicks = 0, 1500);
+    });
+
+    function openAdmin() {
+      const panel = $("#adminPanel");
+      panel.classList.remove("hidden");
+      const { images, prices } = getState();
+      const forms = $("#adminForms");
+      forms.innerHTML = "";
+      services.forEach(s => {
+        const block = document.createElement("div");
+        block.className = "p-4 border rounded-2xl bg-white shadow-sm";
+        block.innerHTML = `
+          <h3 class="font-bold mb-2">${s.esName} / ${s.enName}</h3>
+          <label class="block text-sm font-semibold">Antes (URL):</label>
+          <input class="w-full border rounded-xl px-3 py-2 mb-2" value="${images[s.key].before || ""}" data-k="${s.key}" data-f="before">
+          <label class="block text-sm font-semibold">Después (URL):</label>
+          <input class="w-full border rounded-xl px-3 py-2 mb-2" value="${images[s.key].after || ""}" data-k="${s.key}" data-f="after">
+          <label class="block text-sm font-semibold">Precio:</label>
+          <input class="w-full border rounded-xl px-3 py-2" value="${prices[s.key] || ""}" data-k="${s.key}" data-f="price">
+        `;
+        forms.appendChild(block);
+      });
+
+      $("#saveAdmin").onclick = () => {
+        const { images, prices } = getState();
+        $$("input[data-k]").forEach(inp => {
+          const k = inp.getAttribute("data-k");
+          const f = inp.getAttribute("data-f");
+          if (f === "price") {
+            prices[k] = inp.value;
+          } else {
+            images[k][f] = inp.value;
+          }
+        });
+        saveState(images, prices);
+        alert("✅ Cambios guardados (en este navegador).");
+        renderServiceCards(localStorage.getItem("lang") || "es");
+      };
+
+      $("#closeAdmin").onclick = () => {
+        panel.classList.add("hidden");
+      };
+    }
+
+    // ======= Init =======
+    (function init(){
+      // Year
+      $("#year").textContent = new Date().getFullYear();
+      // Language
+      const savedLang = localStorage.getItem("lang") || "es";
+      document.getElementById("btnES").classList.toggle("bg-rose-600", savedLang==="es");
+      document.getElementById("btnES").classList.toggle("text-white", savedLang==="es");
+      document.getElementById("btnEN").classList.toggle("bg-rose-600", savedLang==="en");
+      document.getElementById("btnEN").classList.toggle("text-white", savedLang==="en");
+      setLang(savedLang);
+
+      // Lang buttons
+      $("#btnES").addEventListener("click", () => {setLang("es"); $("#btnES").classList.add("bg-rose-600","text-white"); $("#btnEN").classList.remove("bg-rose-600","text-white");});
+      $("#btnEN").addEventListener("click", () => {setLang("en"); $("#btnEN").classList.add("bg-rose-600","text-white"); $("#btnES").classList.remove("bg-rose-600","text-white");});
+    })();
+  </script>
+</body>
+</html>
